@@ -1,0 +1,8 @@
+# Top-level versions exercised together on Python 3.12.
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+duckdb==2.0.1
+dagster==1.13.32
+streamlit==1.68.0
+pytest==9.2.0
+filelock==3.32.7

@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: items_per_order
+    description: Item price plus freight expected per purchase date and order.
+    config:
+      meta:
+        owner: Finance Analytics
+        grain: purchase date and order ID
+  - name: payments_per_order
+    description: Recorded payment value across payment sequences per purchase date and order.
+    config:
+      meta:
+        owner: Finance Analytics
+        grain: purchase date and order ID
+  - name: order_reconciliation
+    description: Order-level comparison of recorded payments with item price plus freight.
+    config:
+      meta:
+        owner: Finance Analytics
+        grain: purchase date and order ID
+  - name: daily_payments
+    description: Recorded and eligible payment value in BRL attributed to the order purchase date.
+    config:
+      meta:
+        owner: Finance Analytics
+        grain: purchase date

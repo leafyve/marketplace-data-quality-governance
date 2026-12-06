@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: landing
+    schema: "{{ target.schema }}"
+    description: Validated and typed copies of immutable source deliveries for the affected purchase dates.
+    tables:
+      - name: raw_orders
+        description: One order record per CSV row.
+      - name: raw_items
+        description: One item record per CSV row.
+      - name: raw_payments
+        description: One payment sequence per CSV row.
+      - name: unaffected_order_keys
+        description: Order identifiers in accepted, unaffected purchase-date partitions.
+      - name: report_dates
+        description: Affected purchase dates, including dates with an explicit empty delivery.

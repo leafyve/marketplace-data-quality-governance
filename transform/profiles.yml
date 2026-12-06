@@ -1,0 +1,8 @@
+marketplace_quality:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('MKT_CANDIDATE', ':memory:') }}"
+      schema: main
+      threads: 1

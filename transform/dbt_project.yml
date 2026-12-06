@@ -1,0 +1,9 @@
+name: marketplace_quality
+version: '1.0.0'
+config-version: 2
+profile: marketplace_quality
+model-paths: [models]
+test-paths: [tests]
+models:
+  marketplace_quality:
+    +materialized: table

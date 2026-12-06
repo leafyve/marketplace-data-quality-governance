@@ -1,0 +1,58 @@
+[
+  {
+    "dataset": "deliveries",
+    "definition": "Immutable input bytes, SHA-256, count, arrival, purchase date and source revision.",
+    "grain": "Origin, day, source, sequence and checksum",
+    "owner": "Marketplace Data Engineering",
+    "freshness": "Within 12:00 UTC on day after purchase date",
+    "critical_rules": "CONTRACT_COLUMNS, CONTRACT_MISSING_ID, CONTRACT_TYPE, CONTRACT_AMOUNT, SOURCE_SEQUENCE_CONFLICT"
+  },
+  {
+    "dataset": "raw_orders",
+    "definition": "Order status and local purchase timestamp.",
+    "grain": "One order ID across all days",
+    "owner": "Marketplace Data Engineering",
+    "freshness": "Next day by 12:00 UTC",
+    "critical_rules": "ORDER_KEY, ORDER_KEY_OTHER_DATE, ORDER_STATUS, VOLUME_DROP"
+  },
+  {
+    "dataset": "raw_items",
+    "definition": "Item price and freight in BRL.",
+    "grain": "Order ID and item sequence",
+    "owner": "Marketplace Data Engineering",
+    "freshness": "Next day by 12:00 UTC",
+    "critical_rules": "ITEM_KEY, ITEM_ORDER_RELATIONSHIP, ITEM_DOMAIN"
+  },
+  {
+    "dataset": "raw_payments",
+    "definition": "Reported payment-method sequences and payment value in BRL.",
+    "grain": "Order ID and payment sequence",
+    "owner": "Marketplace Data Engineering",
+    "freshness": "Next day by 12:00 UTC",
+    "critical_rules": "PAYMENT_KEY, PAYMENT_ORDER_RELATIONSHIP, PAYMENT_TYPE, PAYMENT_DOMAIN"
+  },
+  {
+    "dataset": "order_reconciliation",
+    "definition": "Recorded payments less item price plus freight, with a reason and both input counts.",
+    "grain": "Purchase date and order ID",
+    "owner": "Finance Analytics",
+    "freshness": "Updated with each validated release",
+    "critical_rules": "RECONCILIATION_BLOCK, RECONCILIATION_REVIEW"
+  },
+  {
+    "dataset": "daily_payments / published_daily",
+    "definition": "Payment values attributed to local purchase date. v1 includes all orders. v2 excludes canceled and unavailable orders.",
+    "grain": "One purchase date in the active revision",
+    "owner": "Finance Analytics",
+    "freshness": "After validation of affected purchase dates",
+    "critical_rules": "PAYMENT_KEY, PAYMENT_ORDER_RELATIONSHIP, RECONCILIATION_BLOCK"
+  },
+  {
+    "dataset": "incident_queue",
+    "definition": "Assigned and resolved findings with evidence and report impact.",
+    "grain": "One lifecycle per rule, date and dataset",
+    "owner": "Marketplace Data Engineering",
+    "freshness": "At completion of each checked run",
+    "critical_rules": "Rule ID, owner, severity and evidence recorded"
+  }
+]
